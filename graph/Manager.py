@@ -3,6 +3,7 @@ from typing import Tuple
 import torch
 import numpy as np
 import scipy.sparse as sp
+from GraphMath import GraphMath
 
 
 class HepPhManager:
@@ -27,3 +28,11 @@ class HepPhManager:
 
         # Convert to undirected
         adj = adj + adj.T.multiply(adj.T > adj) - adj.multiply(adj.T > adj)
+
+        # Normalize adjacency matrix
+        adj_norm = GraphMath.normalize_adj(adj)
+
+        # Set features
+        features = GraphMath.to_sparse_tensor(sp.eye(self.n_nodes).tocoo())
+
+        return adj_norm, features
