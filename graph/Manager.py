@@ -12,7 +12,10 @@ class HepPhManager:
         self.n_nodes = 0
 
     def prepare(self) -> Tuple[torch.Tensor, torch.Tensor]:
-
+        """
+        Load and process the cit-HepPh dataset
+        :return:
+        """
         # Load raw edge list
         raw = np.genfromtxt(self.config.filepath, skip_header=4, dtype=np.int32)
 
